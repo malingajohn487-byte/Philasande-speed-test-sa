@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+
+<title>PHILA SPEED TEST | Internet Performance</title>
+
+<style>
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial, sans-serif;
+  background:#080d1b;
+  color:#f5f8ff;
+  min-height:100vh;
+}
+
+header {
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #202b42;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo span {color:#00d9ff;}
+
+.online {
+  font-size:12px;
+  color:#38e6a7;
+}
+
+main {
+  width:90%;
+  max-width:1050px;
+  margin:45px auto;
+}
+
+.intro {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.intro h1 {
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.intro p {
+  color:#8292b2;
+  font-size:14px;
+}
+
+.dashboard {
+  background:linear-gradient(145deg,#111d34,#0c1427);
+  border:1px solid #263753;
+  border-radius:22px;
+  padding:35px;
+  box-shadow:0 25px 70px #0006;
+}
+
+.server {
+  background:#0a1326;
+  border:1px solid #263650;
+  padding:17px 20px;
+  border-radius:13px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:35px;
+}
+
+.server small {
+  color:#8091b2;
+  display:block;
+  margin-bottom:7px;
+}
+
+.server strong {
+  font-size:14px;
+}
+
+.gauge-area {
+  text-align:center;
+}
+
+.gauge {
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  margin:10px auto 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  background:conic-gradient(
+    from 220deg,
+    #00d9ff 0deg,
+    #6454ff 180deg,
+    #1c2a42 180deg,
+    #1c2a42 280deg,
+    transparent 280deg
+  );
+  transform:rotate(-40deg);
+}
+
+.gauge-inner {
+  width:210px;
+  height:210px;
+  background:#101a30;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transform:rotate(40deg);
+}
+
+#speed {
+  font-size:48px;
+  font-weight:800;
+  color:#42e6ff;
+}
+
+.unit {
+  color:#8494b5;
+  font-size:13px;
+  margin-top:5px;
+}
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:35px;
+}
+
+.metric {
+  background:#0a1428;
+  border:1px solid #25344e;
+  border-radius:14px;
+  padding:22px 12px;
+  text-align:center;
+}
+
+.metric .symbol {
+  font-size:23px;
+}
+
+.metric h2 {
+  font-size:25px;
+  margin:12px 0 6px;
+}
+
+.metric p {
+  font-size:11px;
+  letter-spacing:1px;
+  color:#8494b5;
+}
+
+.download {color:#40e6ff;}
+.upload {color:#b18cff;}
+.ping {color:#45e8a8;}
+
+button {
+  display:block;
+  margin:32px auto 15px;
+  border:none;
+  padding:17px 45px;
+  border-radius:50px;
+  background:linear-gradient(100deg,#00c9ff,#6255ff);
+  color:white;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #397bff55;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:wait;
+  transform:none;
+}
+
+#status {
+  text-align:center;
+  color:#8c9cba;
+  font-size:13px;
+  min-height:20px;
+}
+
+footer {
+  text-align:center;
+  padding:30px 10px;
+  color:#687895;
+  font-size:12px;
+  border-top:1px solid #1b2940;
+}
+
+@media(max-width:600px) {
+  header {padding:0 5%;}
+  main {margin:30px auto;}
+  .intro h1 {font-size:27px;}
+  .dashboard {padding:20px 13px;}
+  .gauge {width:210px;height:210px;}
+  .gauge-inner {width:182px;height:182px;}
+  #speed {font-size:40px;}
+  .metrics {gap:7px;}
+  .metric {padding:17px 4px;}
+  .metric h2 {font-size:19px;}
+  .metric p {font-size:9px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PHILA<span>●</span> SPEED</div>
+  <div class="online">● SYSTEM READY</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h1>Internet Performance Test</h1>
+  <p>Measure your connection. Understand your performance.</p>
+</div>
+
+<section class="dashboard">
+
+<div class="server">
+
+<div>
+<small>SERVER COUNTRY</small>
+<strong id="country">Detecting...</strong>
+</div>
+
+<div>
+<small>SERVER CITY</small>
+<strong id="city">Detecting...</strong>
+</div>
+
+<div>
+<small>SERVER CODE</small>
+<strong id="server">Detecting...</strong>
+</div>
+
+</div>
+
+<div class="gauge-area">
+
+<div class="gauge">
+<div class="gauge-inner">
+<div id="speed">0.00</div>
+<div class="unit">Mbps</div>
+</div>
+</div>
+
+<p style="color:#8292b2;font-size:12px;letter-spacing:2px">
+DOWNLOAD SPEED
+</p>
+
+</div>
+
+<div class="metrics">
+
+<div class="metric">
+<div class="symbol">↓</div>
+<h2 class="download" id="down">0.00</h2>
+<p>DOWNLOAD Mbps</p>
+</div>
+
+<div class="metric">
+<div class="symbol">↑</div>
+<h2 class="upload" id="up">0.00</h2>
+<p>UPLOAD Mbps</p>
+</div>
+
+<div class="metric">
+<div class="symbol">◉</div>
+<h2 class="ping" id="ping">0</h2>
+<p>PING ms</p>
+</div>
+
+</div>
+
+<button id="testButton" onclick="startTest()">
+START TEST
+</button>
+
+<p id="status">Ready to measure your connection</p>
+
+</section>
+</main>
+
+<footer>
+PHILA SPEED TEST © 2026<br><br>
+Independent internet performance measurement platform
+</footer>
+
+<script>
+const API = "https://speed.cloudflare.com";
+
+async function getServer() {
+  try {
+    const r = await fetch(API + "/meta");
+    if(!r.ok) throw Error();
+    const d = await r.json();
+
+    country.textContent = d.country || "Unknown";
+    city.textContent = d.city || "Unknown";
+    server.textContent = d.colo || "Cloudflare";
+
+  } catch(e) {
+    country.textContent = "Unavailable";
+    city.textContent = "Unavailable";
+    server.textContent = "Unavailable";
+  }
+}
+
+async function measurePing() {
+  const results = [];
+
+  for(let i=0;i<6;i++) {
+    const start = performance.now();
+
+    const r = await fetch(
+      API + "/__down?bytes=0&t=" + Math.random(),
+      {cache:"no-store"}
+    );
+
+    if(!r.ok) throw Error("Ping failed");
+
+    await r.arrayBuffer();
+    results.push(performance.now()-start);
+  }
+
+  return results;
+}
+
+async function measureDownload() {
+  const start = performance.now();
+
+  const r = await fetch(
+    API + "/__down?bytes=25000000&t=" + Math.random(),
+    {cache:"no-store"}
+  );
+
+  if(!r.ok) throw Error("Download failed");
+
+  const data = await r.arrayBuffer();
+  const elapsed = (performance.now()-start)/1000;
+
+  return data.byteLength*8/elapsed/1000000;
+}
+
+async function measureUpload() {
+  const size = 10000000;
+  const data = new Uint8Array(size);
+  crypto.getRandomValues(data);
+
+  const start = performance.now();
+
+  const r = await fetch(API+"/__up", {
+    method:"POST",
+    body:data
+  });
+
+  if(!r.ok) throw Error("Upload failed");
+
+  await r.arrayBuffer();
+
+  const elapsed = (performance.now()-start)/1000;
+
+  return size*8/elapsed/1000000;
+}
+
+async function startTest() {
+  const btn = document.getElementById("testButton");
+  const status = document.getElementById("status");
+
+  btn.disabled = true;
+  btn.textContent = "TESTING...";
+
+  try {
+    status.textContent = "Measuring latency...";
+
+    const pings = await measurePing();
+    const average = pings.reduce((a,b)=>a+b,0)/pings.length;
+
+    ping.textContent = average.toFixed(0);
+
+    status.textContent = "Measuring download performance...";
+
+    const d = await measureDownload();
+
+    down.textContent = d.toFixed(2);
+    speed.textContent = d.toFixed(2);
+
+    status.textContent = "Measuring upload performance...";
+
+    const u = await measureUpload();
+
+    up.textContent = u.toFixed(2);
+
+    status.textContent = "✓ Test successfully completed";
+
+  } catch(e) {
+    status.textContent =
+      "Connection error. Please try again.";
+
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "TEST AGAIN";
+  }
+}
+
+getServer();
+</script>
+
+</body>
+</html>
